@@ -118,6 +118,27 @@ aplay -D plughw:0,2 /usr/share/sounds/alsa/Front_Center.wav
 
 > Use `plughw` — o device Speaker do SOF aceita apenas stereo e o wav de teste é mono.
 
+## 🎧 Fone no P2 (jack 3,5mm)
+
+O fone usa o codec **Realtek RT711** (SoundWire) — saída `Jack Out` (device 0) e `Jack Out DeepBuffer` (device 31).
+
+- A **troca automática** Speaker ↔ Headphones funciona (o WirePlumber muda o sink ao conectar/desconectar).
+- O **microfone do fone** aparece como source (`Headset Mic`) quando conectado.
+- Teste: `pw-play /usr/share/sounds/alsa/Front_Center.wav` (o sink padrão é o Headphones com o fone conectado).
+
+### ⚠️ Bug intermitente: fone mudo (sem som no P2)
+
+Em casos raros o codec RT711 pode entrar num **estado anômalo** onde o fone fica mudo mesmo com:
+- jack detectado (`SW_HEADPHONE_INSERT=1`);
+- todos os widgets DAPM ligados (`Headphone: On`, `rt711 HP: On`, `rt711 DAC Surround: On`);
+- o stream ativo sem erros (`ALH2.OUT: On — stream SDW0-Playback active`);
+- **leituras de registro via SDW travadas** (dumps `regmap` pendurados em estado `D`, registros `XXXXXXXX`);
+- o Speaker e o DMIC funcionando normalmente.
+
+Nesse estado, nem `speaker-test -D plughw:0,0` produz som físico. **A solução é reiniciar o notebook** — o codec é re-inicializado e o P2 volta a funcionar (incluindo hotplug).
+
+No Windows o fone funciona normalmente — o hardware do jack está OK; é um problema do driver/firmware Linux (relatado com o diagnóstico completo em `docs/diagnostico.md`).
+
 ---
 
 ## 🖥️ Ambiente testado
