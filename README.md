@@ -138,6 +138,8 @@ Em casos raros o codec RT711 pode entrar num **estado anômalo** onde o fone fic
 Nesse estado, nem `speaker-test -D plughw:0,0` produz som físico. **A solução é reiniciar o notebook** — o codec é re-inicializado e o P2 volta a funcionar (incluindo hotplug).
 
 No Windows o fone funciona normalmente — o hardware do jack está OK; é um problema do driver/firmware Linux (relatado com o diagnóstico completo em `docs/diagnostico.md`).
+>
+> **Issue aberta no projeto SOF:** [thesofproject/linux#5879](https://github.com/thesofproject/linux/issues/5879) — se você tiver o mesmo problema, comente lá com seu hardware!
 
 ---
 
