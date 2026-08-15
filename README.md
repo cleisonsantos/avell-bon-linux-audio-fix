@@ -138,6 +138,18 @@ Em casos raros o codec RT711 pode entrar num **estado anômalo** onde o fone fic
 Nesse estado, nem `speaker-test -D plughw:0,0` produz som físico. **A solução é reiniciar o notebook** — o codec é re-inicializado e o P2 volta a funcionar (incluindo hotplug).
 
 No Windows o fone funciona normalmente — o hardware do jack está OK; é um problema do driver/firmware Linux (relatado com o diagnóstico completo em `docs/diagnostico.md`).
+
+### 🔇 Após o boot: nenhum sink no PipeWire (só "Saída falsa")
+
+Ocorre às vezes: a placa `sof-soundwire` existe (`/proc/asound/cards`) mas o PipeWire só mostra o sink dummy. Solução:
+
+```bash
+systemctl --user restart wireplumber
+```
+
+### 🖥️ Touchscreen (Intel THC / Precise Touch)
+
+O Avell B.ON tem touchscreen **Intel Precise Touch** (THC `8086:a0d0`, PCI 00:10.6). O driver upstream `intel-thc-hid` **não suporta o Tiger Lake** (só MTL/ARL/LNL/PTL+) e o firmware ACPI do notebook **não descreve o touch controller** (sem `ICRS`/`ISUB`/`_RST`/GPIOs — o THC0 é um stub). O Windows funciona porque o driver da Intel tem os valores embutidos. O driver chega a inicializar o THC em modo SPI, mas sem o firmware ACPI o touch não responde. **Aguardando suporte upstream do TGL no `intel-thc-hid`** — detalhes em `docs/touchscreen-thc-tgl.md`.
 >
 > **Issue aberta no projeto SOF:** [thesofproject/linux#5879](https://github.com/thesofproject/linux/issues/5879) — se você tiver o mesmo problema, comente lá com seu hardware!
 
