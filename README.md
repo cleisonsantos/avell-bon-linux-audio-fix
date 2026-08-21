@@ -150,6 +150,10 @@ systemctl --user restart wireplumber
 ### 🖥️ Touchscreen (Intel THC / Precise Touch)
 
 O Avell B.ON tem touchscreen **Intel Precise Touch** (THC `8086:a0d0`, PCI 00:10.6). O driver upstream `intel-thc-hid` **não suporta o Tiger Lake** (só MTL/ARL/LNL/PTL+) e o firmware ACPI do notebook **não descreve o touch controller** (sem `ICRS`/`ISUB`/`_RST`/GPIOs — o THC0 é um stub). O Windows funciona porque o driver da Intel tem os valores embutidos. O driver chega a inicializar o THC em modo SPI, mas sem o firmware ACPI o touch não responde. **Aguardando suporte upstream do TGL no `intel-thc-hid`** — detalhes em `docs/touchscreen-thc-tgl.md`.
+
+### 🎤 Microfone interno (DMIC) não aparece
+
+Se o "Digital Microphone" sumir do PipeWire, é o UCM do Debian que não monta o device do DMIC — correção em [`docs/microfone-interno-dmic.md`](docs/microfone-interno-dmic.md) (override do UCM em `~/.config/alsa/ucm2/` + restart do wireplumber).
 >
 > **Issue aberta no projeto SOF:** [thesofproject/linux#5879](https://github.com/thesofproject/linux/issues/5879) — se você tiver o mesmo problema, comente lá com seu hardware!
 
